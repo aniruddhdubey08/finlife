@@ -57,44 +57,478 @@ def init_state():
 
 def inject_css():
     dark = st.session_state.theme == "dark"
-    bg = "#08111f" if dark else "#f7f8fc"
-    card = "#101d30" if dark else "#ffffff"
-    text = "#eef4ff" if dark else "#15213a"
-    muted = "#a9b6cc" if dark else "#64708a"
-    border = "#243650" if dark else "#e7eaf2"
-    accent = "#6d5dfc"
-    st.markdown(f"""
-    <style>
-    :root {{
-      --fl-bg:{bg}; --fl-card:{card}; --fl-text:{text}; --fl-muted:{muted};
-      --fl-border:{border}; --fl-accent:{accent};
-    }}
-    .stApp {{ background: var(--fl-bg); color: var(--fl-text); }}
-    [data-testid="stHeader"] {{ background: transparent; }}
-    [data-testid="stSidebar"] {{ background: var(--fl-card); border-right:1px solid var(--fl-border); }}
-    .block-container {{ max-width: 1400px; padding-top: 1.2rem; }}
-    .fl-brand {{ font-size:1.45rem; font-weight:800; letter-spacing:-.04em; }}
-    .fl-sub {{ color:var(--fl-muted); font-size:.82rem; }}
-    .hero {{
-      padding: 2.6rem 2.8rem; border:1px solid var(--fl-border); border-radius:28px;
-      background: linear-gradient(120deg, rgba(109,93,252,.15), rgba(34,211,238,.10) 45%, rgba(255,255,255,.02));
-      box-shadow:0 18px 50px rgba(0,0,0,.08);
-    }}
-    .hero h1 {{ font-size:clamp(2.4rem,6vw,5rem); line-height:.95; margin:0; }}
-    .gradient {{ background:linear-gradient(90deg,#2563eb,#7c3aed,#06b6d4); -webkit-background-clip:text; color:transparent; }}
-    .eyebrow {{ color:#6d5dfc; font-weight:800; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; }}
-    .metric {{
-      padding:1.1rem; border:1px solid var(--fl-border); border-radius:18px; background:var(--fl-card);
-    }}
-    .metric-label {{ color:var(--fl-muted); font-size:.78rem; }}
-    .metric-value {{ color:var(--fl-text); font-size:1.55rem; font-weight:800; margin-top:.25rem; }}
-    .panel {{ padding:1.2rem; border:1px solid var(--fl-border); border-radius:20px; background:var(--fl-card); }}
-    .insight {{ border-left:4px solid #7c3aed; padding:1rem 1.1rem; background:rgba(124,58,237,.08); border-radius:12px; }}
-    .small {{ color:var(--fl-muted); font-size:.85rem; }}
-    .stButton > button {{ border-radius:12px; min-height:2.6rem; }}
-    .stDownloadButton > button {{ border-radius:12px; }}
-    </style>
-    """, unsafe_allow_html=True)
+
+    if dark:
+        bg = "#08111f"
+        card = "#101d30"
+        text = "#eef4ff"
+        muted = "#a9b6cc"
+        border = "#243650"
+        input_bg = "#0c1728"
+    else:
+        bg = "#f7f8fc"
+        card = "#ffffff"
+        text = "#15213a"
+        muted = "#64708a"
+        border = "#e7eaf2"
+        input_bg = "#ffffff"
+
+    st.markdown(
+        f"""
+        <style>
+
+        :root {{
+            --fl-bg: {bg};
+            --fl-card: {card};
+            --fl-text: {text};
+            --fl-muted: {muted};
+            --fl-border: {border};
+            --fl-input: {input_bg};
+            --fl-accent: #6d5dfc;
+        }}
+
+        /* ==============================
+           MAIN APPLICATION
+           ============================== */
+
+        .stApp {{
+            background: var(--fl-bg) !important;
+            color: var(--fl-text) !important;
+        }}
+
+        .block-container {{
+            max-width: 1400px;
+            padding-top: 1.2rem;
+        }}
+
+        /* ==============================
+           TEXT
+           ============================== */
+
+        .stApp p,
+        .stApp li,
+        .stApp label,
+        .stApp span,
+        .stApp div {{
+            color: var(--fl-text);
+        }}
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stMarkdownContainer"] p,
+        [data-testid="stMarkdownContainer"] li {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stCaptionContainer"],
+        [data-testid="stCaptionContainer"] p {{
+            color: var(--fl-muted) !important;
+        }}
+
+        /* ==============================
+           SIDEBAR
+           ============================== */
+
+        [data-testid="stSidebar"] {{
+            background: var(--fl-card) !important;
+            border-right: 1px solid var(--fl-border) !important;
+        }}
+
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] span,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] div {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* Radio navigation */
+
+        [data-testid="stSidebar"] [data-testid="stRadio"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSidebar"] [data-testid="stRadio"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSidebar"] [data-testid="stRadio"] span {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* Dark mode toggle */
+
+        [data-testid="stSidebar"] [data-testid="stToggle"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSidebar"] [data-testid="stToggle"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           WIDGET LABELS
+           ============================== */
+
+        [data-testid="stWidgetLabel"] {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stWidgetLabel"] p {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stWidgetLabel"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           SLIDERS
+           ============================== */
+
+        [data-testid="stSlider"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSlider"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSlider"] span {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stSlider"] [role="slider"] {{
+            background-color: var(--fl-accent) !important;
+        }}
+
+        /* ==============================
+           TEXT INPUTS
+           ============================== */
+
+        [data-testid="stTextInput"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stTextInput"] input {{
+            color: var(--fl-text) !important;
+            background-color: var(--fl-input) !important;
+            border-color: var(--fl-border) !important;
+        }}
+
+        [data-testid="stTextInput"] input::placeholder {{
+            color: var(--fl-muted) !important;
+        }}
+
+        /* ==============================
+           NUMBER INPUTS
+           ============================== */
+
+        [data-testid="stNumberInput"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stNumberInput"] input {{
+            color: var(--fl-text) !important;
+            background-color: var(--fl-input) !important;
+            border-color: var(--fl-border) !important;
+        }}
+
+        /* ==============================
+           TEXT AREA
+           ============================== */
+
+        [data-testid="stTextArea"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stTextArea"] textarea {{
+            color: var(--fl-text) !important;
+            background-color: var(--fl-input) !important;
+            border-color: var(--fl-border) !important;
+        }}
+
+        /* ==============================
+           SELECT BOX
+           ============================== */
+
+        [data-testid="stSelectbox"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-baseweb="select"] {{
+            background-color: var(--fl-input) !important;
+        }}
+
+        [data-baseweb="select"] div,
+        [data-baseweb="select"] span {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* Dropdown menu */
+
+        [data-baseweb="popover"] {{
+            background-color: var(--fl-card) !important;
+        }}
+
+        [data-baseweb="menu"] {{
+            background-color: var(--fl-card) !important;
+        }}
+
+        [role="option"] {{
+            color: var(--fl-text) !important;
+            background-color: var(--fl-card) !important;
+        }}
+
+        [role="option"]:hover {{
+            background-color: rgba(109, 93, 252, 0.15) !important;
+        }}
+
+        /* ==============================
+           DATE INPUT
+           ============================== */
+
+        [data-testid="stDateInput"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stDateInput"] input {{
+            color: var(--fl-text) !important;
+            background-color: var(--fl-input) !important;
+        }}
+
+        /* ==============================
+           RADIO BUTTONS
+           ============================== */
+
+        [data-testid="stRadio"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stRadio"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           CHECKBOX
+           ============================== */
+
+        [data-testid="stCheckbox"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stCheckbox"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           TOGGLE
+           ============================== */
+
+        [data-testid="stToggle"] label {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stToggle"] label p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           EXPANDERS
+           ============================== */
+
+        [data-testid="stExpander"] {{
+            background: var(--fl-card) !important;
+            border: 1px solid var(--fl-border) !important;
+            border-radius: 18px;
+        }}
+
+        [data-testid="stExpander"] summary {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stExpander"] summary p {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stExpander"] div {{
+            color: var(--fl-text);
+        }}
+
+        /* ==============================
+           METRICS
+           ============================== */
+
+        [data-testid="stMetricLabel"] {{
+            color: var(--fl-muted) !important;
+        }}
+
+        [data-testid="stMetricLabel"] p {{
+            color: var(--fl-muted) !important;
+        }}
+
+        [data-testid="stMetricValue"] {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stMetricDelta"] {{
+            color: var(--fl-muted) !important;
+        }}
+
+        /* ==============================
+           BUTTONS
+           ============================== */
+
+        .stButton > button,
+        .stDownloadButton > button {{
+            color: var(--fl-text) !important;
+            background: var(--fl-card) !important;
+            border: 1px solid var(--fl-border) !important;
+            border-radius: 12px;
+            min-height: 2.6rem;
+        }}
+
+        .stButton > button:hover,
+        .stDownloadButton > button:hover {{
+            border-color: var(--fl-accent) !important;
+        }}
+
+        /* ==============================
+           ALERTS
+           ============================== */
+
+        [data-testid="stAlert"] {{
+            color: var(--fl-text) !important;
+        }}
+
+        [data-testid="stAlert"] p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           FINLIFE CARDS
+           ============================== */
+
+        .panel {{
+            padding: 1.2rem;
+            border: 1px solid var(--fl-border);
+            border-radius: 20px;
+            background: var(--fl-card);
+        }}
+
+        .metric {{
+            padding: 1.1rem;
+            border: 1px solid var(--fl-border);
+            border-radius: 18px;
+            background: var(--fl-card);
+        }}
+
+        .metric-label {{
+            color: var(--fl-muted) !important;
+            font-size: 0.78rem;
+        }}
+
+        .metric-value {{
+            color: var(--fl-text) !important;
+            font-size: 1.55rem;
+            font-weight: 800;
+        }}
+
+        .fl-brand {{
+            color: var(--fl-text) !important;
+            font-size: 1.45rem;
+            font-weight: 800;
+        }}
+
+        .fl-sub {{
+            color: var(--fl-muted) !important;
+            font-size: 0.82rem;
+        }}
+
+        /* ==============================
+           HERO
+           ============================== */
+
+        .hero {{
+            padding: 2.6rem 2.8rem;
+            border: 1px solid var(--fl-border);
+            border-radius: 28px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(109, 93, 252, 0.15),
+                    rgba(34, 211, 238, 0.10) 45%,
+                    rgba(255, 255, 255, 0.02)
+                );
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+        }}
+
+        .hero h1 {{
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            line-height: 0.95;
+            margin: 0;
+        }}
+
+        .gradient {{
+            background: linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed,
+                #06b6d4
+            );
+            -webkit-background-clip: text;
+            color: transparent !important;
+        }}
+
+        .eyebrow {{
+            color: #8b7cff !important;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.75rem;
+        }}
+
+        .insight {{
+            border-left: 4px solid #7c3aed;
+            padding: 1rem 1.1rem;
+            background: rgba(124, 58, 237, 0.08);
+            border-radius: 12px;
+        }}
+
+        .insight p {{
+            color: var(--fl-text) !important;
+        }}
+
+        /* ==============================
+           MOBILE
+           ============================== */
+
+        @media (max-width: 768px) {{
+            .hero {{
+                padding: 1.8rem;
+                border-radius: 20px;
+            }}
+
+            .hero h1 {{
+                font-size: 3rem;
+            }}
+
+            .block-container {{
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }}
+        }}
+
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 def money(v):
     return f"₹{v:,.0f}"
