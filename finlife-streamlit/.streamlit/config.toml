@@ -1,9 +1,0 @@
-[theme]
-base = "light"
-primaryColor = "#6D5DFC"
-font = "sans serif"
-
-[server]
-headless = true
-enableCORS = false
-enableXsrfProtection = true
